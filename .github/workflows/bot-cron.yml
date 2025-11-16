@@ -1,0 +1,30 @@
+name: YAPS Telegram Bot Cron
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"   # Toutes les 2 heures (en UTC)
+  workflow_dispatch:        # Pour lancer manuellement si besoin
+
+jobs:
+  send_message:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run bot script
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: |
+          python yaps_auto_bot.py
