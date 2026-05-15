@@ -8,6 +8,8 @@ from telegram import Bot
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 CHANNEL_ID = "@yaps_nutrition"  # ex : @yaps_nutrition_officiel
 PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=fr.yapsnutrition.yaps"
+APP_STORE_URL = "https://apps.apple.com/fr/app/yaps-nutrition/id6753997960"
+WEBSITE_URL = "https://yaps-nutrition.fr"
 
 if not BOT_TOKEN:
     raise ValueError("Le BOT_TOKEN n'est pas défini (variable d'environnement manquante).")
@@ -41,12 +43,12 @@ BODIES_W1 = [
 ]
 
 CTAS_W1 = [
-    "📲 Installe l’application en cliquant simplement [ici]({url}).",
-    "🚀 Commence dès maintenant en appuyant [ici]({url}).",
-    "👉 Télécharge YAPS en cliquant [ici]({url}).",
-    "🔁 Fais le premier pas : clique [ici]({url}) pour installer l’app.",
-    "🎯 Passe à l’action aujourd’hui en appuyant [ici]({url}).",
-    "✅ YAPS t’attend, installe-la en cliquant [ici]({url}).",
+    "📲 Installe l’app sur 🍎 [App Store]({ios_url}) ou 🤖 [Google Play]({android_url}).",
+    "🚀 Commence maintenant — 🍎 [iPhone]({ios_url}) · 🤖 [Android]({android_url}).",
+    "👉 Télécharge YAPS sur 🍎 [App Store]({ios_url}) ou 🤖 [Google Play]({android_url}).",
+    "🔁 Fais le premier pas : 🍎 [iPhone]({ios_url}) · 🤖 [Android]({android_url}).",
+    "🎯 Passe à l’action — 🍎 [App Store]({ios_url}) ou 🤖 [Google Play]({android_url}).",
+    "✅ YAPS t’attend sur 🍎 [iPhone]({ios_url}) et 🤖 [Android]({android_url}).",
 ]
 
 
@@ -78,12 +80,12 @@ BODIES_W2 = [
 ]
 
 CTAS_W2 = [
-    "📲 Fais le test pendant quelques jours en installant l’app juste [ici]({url}).",
-    "🚀 Donne une chance à ta nouvelle routine alimentaire : clique [ici]({url}).",
-    "👉 Si tu veux passer du \"je sais\" au \"je fais\", installe YAPS en appuyant [ici]({url}).",
-    "🧪 Essaie YAPS et vois par toi-même : ça commence [ici]({url}).",
-    "🎯 Tu voulais un déclic ? Il est là : clique simplement [ici]({url}).",
-    "✅ Installe YAPS maintenant en appuyant [ici]({url}) et commence à suivre tes repas dès aujourd’hui.",
+    "📲 Fais le test pendant quelques jours : 🍎 [iPhone]({ios_url}) · 🤖 [Android]({android_url}).",
+    "🚀 Donne une chance à ta nouvelle routine alimentaire : 🍎 [App Store]({ios_url}) ou 🤖 [Google Play]({android_url}).",
+    "👉 Si tu veux passer du \"je sais\" au \"je fais\" : 🍎 [iPhone]({ios_url}) · 🤖 [Android]({android_url}).",
+    "🧪 Essaie YAPS — 🍎 [App Store]({ios_url}) ou 🤖 [Google Play]({android_url}).",
+    "🎯 Tu voulais un déclic ? Le voici : 🍎 [iPhone]({ios_url}) · 🤖 [Android]({android_url}).",
+    "✅ Installe YAPS et commence dès aujourd’hui : 🍎 [App Store]({ios_url}) · 🤖 [Google Play]({android_url}).",
 ]
 
 
@@ -96,8 +98,9 @@ def build_message() -> str:
     intro = random.choice(INTROS)
     body = random.choice(BODIES)
     cta_template = random.choice(CTAS)
-    cta = cta_template.format(url=PLAY_STORE_URL)
-    return f"{intro}\n\n{body}\n\n{cta}"
+    cta = cta_template.format(ios_url=APP_STORE_URL, android_url=PLAY_STORE_URL)
+    footer = f"🌐 Plus d’infos : [yaps-nutrition.fr]({WEBSITE_URL})"
+    return f"{intro}\n\n{body}\n\n{cta}\n\n{footer}"
 
 
 async def send_random_message():
